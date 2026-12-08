@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In row 2n, floor((2n+1)/2)^2 = n^2. The column n^2−1 is positive and lies in the inclusive interval for n ≥ 2. At n = 2, T(4,3) = 4, as in the original row table.",
+      "clause": "bilateral-laurent-coefficients",
+      "conclusion": "The summable family forms the coefficientwise bilateral sum whose negative exponent coefficients are read by T.",
+      "definitions": "A391810C9.monomial j is x^j and A391810C9.summand r j uses integer power r+j over ℚ((x)).",
+      "dependencies": "Mathlib's LaurentSeries and HahnSeries.Summable implement the formal sum. The target proves a uniform lower support bound and finite support across the outer indices for each coefficient.",
+      "hypotheses": "Positive row index makes the j = 0 summand zero. At j ≠ 0 the base is nonzero, so a negative exponent is interpreted by inversion.",
+      "nonvacuity": "All natural n ≥ 2 determine rows of positive index and an actual coefficient of a summable family. The first instance at n = 2 is confirmed by OEIS's displayed fourth row.",
+      "quantifiers": "Every positive row is defined and the outer index ranges over all integers.",
+      "scope_and_credit": "The definition is Hanna's FORMULA (1) and agrees with Definition (1) and Lemma 1 of Ma–Zhang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In row 2n, floor((2n+1)/2)^2 = n^2. The column n^2−1 is positive and lies in the inclusive interval for n ≥ 2. At n = 2, T(4,3) = 4, as in the original row table.",
+      "clause": "inclusive-column-convention",
+      "conclusion": "Reading column n²−1 therefore retains the published penultimate convention for every eligible even row.",
+      "definitions": "A391810C9.T extracts the coefficient at the negative integer cast of k, with k = 0 giving the constant coefficient.",
+      "dependencies": "Mathlib's LaurentSeries and HahnSeries.Summable implement the formal sum. The target proves a uniform lower support bound and finite support across the outer indices for each coefficient.",
+      "hypotheses": "At row 2n the endpoint simplifies to n² and the specialized column n²−1 is in the interval.",
+      "nonvacuity": "All natural n ≥ 2 determine rows of positive index and an actual coefficient of a summable family. The first instance at n = 2 is confirmed by OEIS's displayed fourth row.",
+      "quantifiers": "The row's original columns run through all natural k through floor((r+1)/2)^2, inclusive.",
+      "scope_and_credit": "Hanna states the inclusive column interval in COMMENTS immediately before the individual-term conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In row 2n, floor((2n+1)/2)^2 = n^2. The column n^2−1 is positive and lies in the inclusive interval for n ≥ 2. At n = 2, T(4,3) = 4, as in the original row table.",
+      "clause": "c9-even-row-penultimate",
+      "conclusion": "The equation matches (C.9), including the coefficient multiplier 2n and exponent n in (−1)ⁿ.",
+      "definitions": "The left side evaluates T at row 2n and column n²−1. The right side is 2n times the nth power of −1 over ℚ.",
+      "dependencies": "Mathlib's LaurentSeries and HahnSeries.Summable implement the formal sum. The target proves a uniform lower support bound and finite support across the outer indices for each coefficient.",
+      "hypotheses": "The lower bound excludes n = 1 and ensures n²−1 is positive, so natural subtraction agrees with integer subtraction at this column.",
+      "nonvacuity": "All natural n ≥ 2 determine rows of positive index and an actual coefficient of a summable family. The first instance at n = 2 is confirmed by OEIS's displayed fourth row.",
+      "quantifiers": "The proposition quantifies over all n : ℕ with 2 ≤ n, equivalent to the original integer range.",
+      "scope_and_credit": "Paul D. Hanna added (C.9) on December 21, 2025, in OEIS A391810 revision 2. Revision 39, dated February 3, 2026, retains the same statement. Haobo Ma and Wenlin Zhang prove the full identity in version 4, Corollary 3, page 4 (DOI 10.5281/zenodo.23885969). TrureTuring's HannaLaurentEndpoints.endpoints at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the corresponding fourth conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d90501a22717a06106a469fbeb057213ec6ee8dad8b2721dc96848c49db57cbf",
+  "repository": "lean4human/L4H-20261208-091556-2440-HannaA391810CommentC9EvenPenultimate",
+  "reviewer_operation": "site-review-ENiqQ7akLZr97q3vdK5aRRE1NHmFpHudt_obNxmQEOY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The row definition in FORMULA (1) and the preceding COMMENTS fix the formal coefficient operation and inclusive column interval. Every integer n ≥ 2 is a natural number, its index n²−1 is the penultimate column in row 2n, and the rational equality has exactly the signed value in (C.9). The target constructs the bilateral sum for positive rows and uses no additional mathematical hypotheses. Ma–Zhang Corollary 3 and the fourth conjunct of the fixed Lean declaration have the same mathematical scope.",
+  "source_digest": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0",
+  "target_id": "proposition"
+}
