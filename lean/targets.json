@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091556-2440-HannaA391810CommentC9EvenPenultimate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $r\\ge 1$, define row $r$ of Hanna’s triangle by the coefficients of its formal bilateral Laurent series at $x=0$.\n\n$$\nT(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{r+j}.\n$$\n\nHanna conjectured that for every integer $n\\ge 2$ the penultimate entry in row $2n$ satisfies\n\n$$\nT(2n,n^2-1)=2n(-1)^n.\n$$",
+          "title": "Hanna’s OEIS A391810 (C.9) on the penultimate coefficient of even rows",
+          "value": "The formula gives the exact value and alternating sign of the penultimate Laurent coefficient throughout the even rows in its domain."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 1$，用在 $x=0$ 处展开的双边形式 Laurent 级数的系数定义 Hanna 三角形的第 $r$ 行。\n\n$$\nT(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{r+j}.\n$$\n\nHanna 猜想，对每个整数 $n\\ge 2$，第 $2n$ 行的倒数第二项满足\n\n$$\nT(2n,n^2-1)=2n(-1)^n.\n$$",
+          "title": "Hanna 的 OEIS A391810 (C.9) 偶数行倒数第二项公式",
+          "value": "该公式确定适用范围内每个偶数行倒数第二个 Laurent 系数的精确值及交替符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, internal revision 39 (February 3, 2026), COMMENTS (C.9). The row coefficient is defined in FORMULA (1) and the inclusive column range is in COMMENTS.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed (C.9). Haobo Ma and Wenlin Zhang proved the full identity for every n ≥ 2 in Corollary 3, p. 4, of version 4 of their A391810 note, DOI 10.5281/zenodo.23885969. The fourth clause of TrureTuring’s HannaLaurentEndpoints.endpoints formalizes this identity at revision 319003fd4fb142c40fd66dcc33ac1295944461b1.\n\nPaul D. Hanna 提出 (C.9)。Haobo Ma 与 Wenlin Zhang 在 A391810 论文第 4 版第 4 页推论 3 中证明了所有 n ≥ 2 时的等式，DOI 为 10.5281/zenodo.23885969。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 HannaLaurentEndpoints.endpoints 第四项形式化了该等式。",
+        "revision": "753ce4421aa9e00e7a6d553beafe36fad707be42",
+        "sha256": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0"
+      },
+      "state": "preparing",
+      "target_digest": "c87855c7b3dbee5c49c6300dc3e9f86e1918b75dd6d3e3b1516ff16fc662fd16"
+    }
+  }
 }
