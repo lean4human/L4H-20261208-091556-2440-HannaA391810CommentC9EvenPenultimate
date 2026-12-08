@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $r\\ge 1$, define row $r$ of Hanna’s triangle by the coefficients of its formal bilateral Laurent series at $x=0$.\n\n$$\nT(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{r+j}.\n$$",
+      "id": "bilateral-laurent-coefficients",
+      "lean_fragment": "monomial k * (1 - monomial k) ^ ((n : ℤ) + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The column index is an integer with $0\\le k\\le \\left\\lfloor\\frac{r+1}{2}\\right\\rfloor^2$, including the constant coefficient at `k = 0`.",
+      "id": "inclusive-column-convention",
+      "lean_fragment": "(series n hn).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n\\ge 2$ the penultimate entry in row $2n$ satisfies\n\n$$\nT(2n,n^2-1)=2n(-1)^n.\n$$",
+      "id": "c9-even-row-penultimate",
+      "lean_fragment": "∀ (n : ℕ) (hn : 2 ≤ n),\n    A391810C9.T (2 * n) (n ^ 2 - 1) (by omega) = 2 * (n : ℚ) * (-1 : ℚ) ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-753ce4421aa9e00e7a6d553beafe36fad707be42",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Hanna's exact formula for the penultimate coefficient in every even row in the stated range.",
+      "credit": "Paul D. Hanna added (C.9) on December 21, 2025, in OEIS A391810 revision 2. Revision 39, dated February 3, 2026, retains the same statement. Haobo Ma and Wenlin Zhang prove the full identity in version 4, Corollary 3, page 4 (DOI 10.5281/zenodo.23885969). TrureTuring's HannaLaurentEndpoints.endpoints at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the corresponding fourth conjunct.",
+      "motivation": "The endpoint and penultimate coefficients in the bilateral Laurent triangle show distinct sign and magnitude patterns.",
+      "statement": "For each integer $r\\ge 1$, define row $r$ of Hanna’s triangle by the coefficients of its formal bilateral Laurent series at $x=0$.\n\n$$\nT(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{r+j}.\n$$\n\nHanna conjectured that for every integer $n\\ge 2$ the penultimate entry in row $2n$ satisfies\n\n$$\nT(2n,n^2-1)=2n(-1)^n.\n$$",
+      "title": "Hanna’s OEIS A391810 (C.9) on the penultimate coefficient of even rows"
+    },
+    "zh": {
+      "contribution": "题目保留 Hanna 对适用范围内每个偶数行倒数第二项提出的精确公式。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版加入 (C.9)，2026 年 2 月 3 日的第 39 版保留了该陈述。Haobo Ma 与 Wenlin Zhang 在第 4 版论文第 4 页推论 3 证明了完整等式，DOI 为 10.5281/zenodo.23885969。固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中 HannaLaurentEndpoints.endpoints 的第四项给出对应的 Lean 结果。",
+      "motivation": "双边 Laurent 级数三角形的行末两项各自有确定的符号与大小。",
+      "statement": "对每个整数 $r\\ge 1$，用在 $x=0$ 处展开的双边形式 Laurent 级数的系数定义 Hanna 三角形的第 $r$ 行。\n\n$$\nT(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{r+j}.\n$$\n\nHanna 猜想，对每个整数 $n\\ge 2$，第 $2n$ 行的倒数第二项满足\n\n$$\nT(2n,n^2-1)=2n(-1)^n.\n$$",
+      "title": "Hanna 的 OEIS A391810 (C.9) 偶数行倒数第二项公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091556-2440-HannaA391810CommentC9EvenPenultimate",
+  "review_scope": {
+    "boundary_cases": "In row 2n, floor((2n+1)/2)^2 = n^2. The column n^2−1 is positive and lies in the inclusive interval for n ≥ 2. At n = 2, T(4,3) = 4, as in the original row table.",
+    "correspondence": {
+      "conclusion": "The coefficient at column n²−1 equals 2n(−1)ⁿ throughout the stated range.",
+      "correspondence": "Both language versions and the frozen source agree with the signed rational Laurent coefficients, inclusive row convention and full quantifier in the target.",
+      "definitions": "FORMULA (1) reads the coefficient of x^(−k) in the nonpositive Laurent expansion at zero of the sum over all j ∈ ℤ.",
+      "hypotheses": "The series uses a positive integer row index and a nonnegative integer column. The conjecture specializes to row 2n with n ≥ 2.",
+      "reviewer": "site-review-ENiqQ7akLZr97q3vdK5aRRE1NHmFpHudt_obNxmQEOY",
+      "scope": "This is the single even-row penultimate equality (C.9). The odd-row penultimate formula (C.7), even-row endpoint formula (C.8), and prime-index claims are separate source items.",
+      "source_statement": "OEIS A391810 revision 39, COMMENTS (C.9), states T(2n,n²−1) = (−1)ⁿ·2n for every n ≥ 2."
+    },
+    "dependencies": "Mathlib's LaurentSeries and HahnSeries.Summable implement the formal sum. The target proves a uniform lower support bound and finite support across the outer indices for each coefficient.",
+    "domains": "The outer summation index and the power of the binomial are integers. Row and column indices can be naturals since the original ranges are nonnegative. Coefficients lie in ℚ.",
+    "nonvacuity": "All natural n ≥ 2 determine rows of positive index and an actual coefficient of a summable family. The first instance at n = 2 is confirmed by OEIS's displayed fourth row.",
+    "preparer": "site-publication-753ce4421aa9e00e7a6d553beafe36fad707be42",
+    "reviewer": "site-review-ENiqQ7akLZr97q3vdK5aRRE1NHmFpHudt_obNxmQEOY",
+    "source_sha256": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0",
+    "target_digest": "c87855c7b3dbee5c49c6300dc3e9f86e1918b75dd6d3e3b1516ff16fc662fd16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, internal revision 39 (February 3, 2026), COMMENTS (C.9). The row coefficient is defined in FORMULA (1) and the inclusive column range is in COMMENTS.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed (C.9). Haobo Ma and Wenlin Zhang proved the full identity for every n ≥ 2 in Corollary 3, p. 4, of version 4 of their A391810 note, DOI 10.5281/zenodo.23885969. The fourth clause of TrureTuring’s HannaLaurentEndpoints.endpoints formalizes this identity at revision 319003fd4fb142c40fd66dcc33ac1295944461b1.\n\nPaul D. Hanna 提出 (C.9)。Haobo Ma 与 Wenlin Zhang 在 A391810 论文第 4 版第 4 页推论 3 中证明了所有 n ≥ 2 时的等式，DOI 为 10.5281/zenodo.23885969。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 HannaLaurentEndpoints.endpoints 第四项形式化了该等式。",
+    "revision": "753ce4421aa9e00e7a6d553beafe36fad707be42",
+    "sha256": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0"
+  },
+  "source_digest": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0",
+  "sources": {
+    "README.md": {
+      "sha256": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\nimport Mathlib.Tactic\n\nopen HahnSeries\n\n-- The formal summability argument follows HannaLaurentRowSums.lean (Apache-2.0).\n-- TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1.\n\n/-- The Laurent monomial with coefficient one. -/\nnoncomputable def A391810C9.monomial (k : ℤ) : LaurentSeries ℚ := single k 1\n\nopen A391810C9\n\n/-- The literal summand, with integer powers interpreted in the Laurent field. -/\nnoncomputable def A391810C9.summand (n : ℕ) (k : ℤ) : LaurentSeries ℚ :=\n  monomial k * (1 - monomial k) ^ ((n : ℤ) + k)\n\nprivate theorem monomial_ne_zero (k : ℤ) : monomial k ≠ 0 := single_ne_zero (by norm_num)\n\nprivate theorem order_inv (f : LaurentSeries ℚ) (hf : f ≠ 0) :\n    f⁻¹.order = -f.order := by\n  have h := order_mul hf (inv_ne_zero hf)\n  rw [mul_inv_cancel₀ hf, order_one] at h\n  omega\n\nprivate theorem order_zpow (f : LaurentSeries ℚ) (hf : f ≠ 0) (a : ℤ) :\n    (f ^ a).order = a * f.order := by\n  cases a with\n  | ofNat a => simp [zpow_natCast, order_pow]\n  | negSucc a =>\n    rw [zpow_negSucc, order_inv _ (pow_ne_zero _ hf), order_pow]\n    simp [Int.negSucc_eq]\n    ring\n\nprivate theorem binomial_order (k : ℤ) (hk : k ≠ 0) :\n    (1 - monomial k).order = min 0 k := by\n  have htop : (1 - monomial k).orderTop = (min 0 k : ℤ) := by\n    rcases lt_or_gt_of_ne hk with h | h\n    · rw [sub_eq_add_neg, orderTop_add_eq_right]\n      · simp [monomial, orderTop_neg, orderTop_single, min_eq_right h.le]\n      · simp only [orderTop_one, orderTop_neg, monomial, orderTop_single (by norm_num : (1 : ℚ) ≠ 0)]\n        exact_mod_cast h\n    · rw [orderTop_sub]\n      · simp [min_eq_left h.le]\n      · simp only [orderTop_one, monomial, orderTop_single (by norm_num : (1 : ℚ) ≠ 0)]\n        exact_mod_cast h\n  have hne : 1 - monomial k ≠ 0 := by\n    intro he\n    rw [he, orderTop_zero] at htop\n    exact WithTop.top_ne_coe htop\n  exact WithTop.coe_inj.mp ((order_eq_orderTop_of_ne_zero hne).trans htop)\n\nprivate theorem binomial_ne_zero (k : ℤ) (hk : k ≠ 0) : 1 - monomial k ≠ 0 := by\n  intro h\n  have hc := congrArg (fun f : LaurentSeries ℚ => f.coeff k) h\n  simp [monomial, hk, coeff_one] at hc\n\n/-- The exact order of every nonzero-index rational summand. -/\ntheorem A391810C9.summand_order (n : ℕ) (k : ℤ) (hk : k ≠ 0) :\n    (summand n k).order = k + ((n : ℤ) + k) * min 0 k := by\n  rw [summand, order_mul (monomial_ne_zero k) (zpow_ne_zero _ (binomial_ne_zero k hk)),\n    order_zpow _ (binomial_ne_zero k hk), binomial_order k hk]\n  simp [monomial, order_single]\n\nprivate theorem summand_zero (n : ℕ) (hn : 0 < n) : summand n 0 = 0 := by\n  simp [summand, monomial, zpow_natCast, hn.ne']\n\n/-- The bilateral support has a uniform lower bound. -/\nprivate theorem summand_lower_bound (n : ℕ) (hn : 0 < n) (k d : ℤ)\n    (hd : (summand n k).coeff d ≠ 0) : -((n : ℤ) + 1)^2 ≤ d := by\n  have hk : k ≠ 0 := by intro h; subst k; simp [summand_zero n hn] at hd\n  have ho := order_le_of_coeff_ne_zero hd\n  rw [summand_order n k hk] at ho\n  rcases lt_or_gt_of_ne hk with hk | hk\n  · rw [min_eq_right hk.le] at ho\n    nlinarith [sq_nonneg (k + (n : ℤ) + 1), sq_nonneg k]\n  · rw [min_eq_left hk.le] at ho\n    nlinarith [sq_nonneg ((n : ℤ) + 1)]\n\n/-- Only finitely many outer indices contribute to any fixed coefficient. -/\nprivate theorem coefficient_finite (n : ℕ) (hn : 0 < n) (d : ℤ) :\n    {k : ℤ | (summand n k).coeff d ≠ 0}.Finite := by\n  apply (Set.finite_Icc (-((n : ℤ) + d.natAbs + 2)) (d.natAbs + 1)).subset\n  intro k hd\n  have hk : k ≠ 0 := by intro h; subst k; simp [summand_zero n hn] at hd\n  have ho := order_le_of_coeff_ne_zero hd\n  rw [summand_order n k hk] at ho\n  have habs : d ≤ (d.natAbs : ℤ) := Int.le_natAbs\n  have habs0 : (0 : ℤ) ≤ d.natAbs := by positivity\n  constructor\n  · by_contra hh\n    have hb : k < -((n : ℤ) + d.natAbs + 2) := by omega\n    rw [min_eq_right (by omega)] at ho\n    nlinarith\n  · rcases le_or_gt k 0 with h | h\n    · omega\n    · rw [min_eq_left h.le] at ho\n      omega\n\n/-- The original doubly infinite family is formally summable at zero. -/\nnoncomputable def A391810C9.family (n : ℕ) (hn : 0 < n) : SummableFamily ℤ ℚ ℤ where\n  toFun := summand n\n  isPWO_iUnion_support' := by\n    apply Set.IsWF.isPWO\n    apply BddBelow.wellFoundedOn_lt\n    refine ⟨-((n : ℤ) + 1)^2, ?_⟩\n    intro d hd\n    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hd\n    exact summand_lower_bound n hn k d hk\n  finite_co_support' := coefficient_finite n hn\n\n/-- The formal Laurent series in the published definition. -/\nnoncomputable def A391810C9.series (n : ℕ) (hn : 0 < n) : LaurentSeries ℚ := (family n hn).hsum\n\n/-- Entry T(n,k) of A391810, the coefficient of x^(-k) at zero. -/\nnoncomputable def A391810C9.T (n k : ℕ) (hn : 0 < n) : ℚ :=\n  (series n hn).coeff (-(k : ℤ))\n\n/-- Hanna's OEIS A391810 COMMENT (C.9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 2 ≤ n),\n    A391810C9.T (2 * n) (n ^ 2 - 1) (by omega) = 2 * (n : ℚ) * (-1 : ℚ) ^ n\n",
+    "state": "preparing",
+    "target_digest": "c87855c7b3dbee5c49c6300dc3e9f86e1918b75dd6d3e3b1516ff16fc662fd16"
+  },
+  "target_id": "proposition"
+}
