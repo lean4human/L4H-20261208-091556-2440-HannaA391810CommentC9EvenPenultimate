@@ -24,6 +24,30 @@
           "value": "该公式确定适用范围内每个偶数行倒数第二个 Laurent 系数的精确值及交替符号。"
         }
       },
+      "review": {
+        "boundary_cases": "In row 2n, floor((2n+1)/2)^2 = n^2. The column n^2−1 is positive and lies in the inclusive interval for n ≥ 2. At n = 2, T(4,3) = 4, as in the original row table.",
+        "correspondence": {
+          "conclusion": "The coefficient at column n²−1 equals 2n(−1)ⁿ throughout the stated range.",
+          "correspondence": "Both language versions and the frozen source agree with the signed rational Laurent coefficients, inclusive row convention and full quantifier in the target.",
+          "definitions": "FORMULA (1) reads the coefficient of x^(−k) in the nonpositive Laurent expansion at zero of the sum over all j ∈ ℤ.",
+          "hypotheses": "The series uses a positive integer row index and a nonnegative integer column. The conjecture specializes to row 2n with n ≥ 2.",
+          "reviewer": "site-review-ENiqQ7akLZr97q3vdK5aRRE1NHmFpHudt_obNxmQEOY",
+          "scope": "This is the single even-row penultimate equality (C.9). The odd-row penultimate formula (C.7), even-row endpoint formula (C.8), and prime-index claims are separate source items.",
+          "source_statement": "OEIS A391810 revision 39, COMMENTS (C.9), states T(2n,n²−1) = (−1)ⁿ·2n for every n ≥ 2."
+        },
+        "dependencies": "Mathlib's LaurentSeries and HahnSeries.Summable implement the formal sum. The target proves a uniform lower support bound and finite support across the outer indices for each coefficient.",
+        "domains": "The outer summation index and the power of the binomial are integers. Row and column indices can be naturals since the original ranges are nonnegative. Coefficients lie in ℚ.",
+        "evidence": {
+          "audit_sha256": "64847e29893da315cffb3938218f11654998a50f61e6e757961138cea57ea86e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d90501a22717a06106a469fbeb057213ec6ee8dad8b2721dc96848c49db57cbf"
+        },
+        "nonvacuity": "All natural n ≥ 2 determine rows of positive index and an actual coefficient of a summable family. The first instance at n = 2 is confirmed by OEIS's displayed fourth row.",
+        "preparer": "site-publication-753ce4421aa9e00e7a6d553beafe36fad707be42",
+        "reviewer": "site-review-ENiqQ7akLZr97q3vdK5aRRE1NHmFpHudt_obNxmQEOY",
+        "source_sha256": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0",
+        "target_digest": "c87855c7b3dbee5c49c6300dc3e9f86e1918b75dd6d3e3b1516ff16fc662fd16"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "753ce4421aa9e00e7a6d553beafe36fad707be42",
         "sha256": "d2a2d8d13b42834f1209bb89ae276da7256faed037234f7817955c46cd3567e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c87855c7b3dbee5c49c6300dc3e9f86e1918b75dd6d3e3b1516ff16fc662fd16"
     }
   }
